@@ -7,7 +7,14 @@ if [ "$#" -ne 1 ]; then
     echo 'Usage: bash evaluation/evaluate.bash /path/to/model' >&2
     exit 2
 fi
-: "${OPENAI_API_KEY:?Set OPENAI_API_KEY for GPT-4o answer rechecking.}"
+case "${RQUEST_JUDGE:-qwen3-32b}" in
+    qwen3-32b) recheck=evaluation/recheck_qwen.py ;;
+    gpt-4o)
+        : "${OPENAI_API_KEY:?Set OPENAI_API_KEY for GPT-4o answer rechecking.}"
+        recheck=evaluation/results_recheck.py
+        ;;
+    *) echo "RQUEST_JUDGE must be qwen3-32b or gpt-4o" >&2; exit 2 ;;
+esac
 model_name=$1
 gpu_list=${CUDA_VISIBLE_DEVICES:-$(nvidia-smi --query-gpu=index --format=csv,noheader | paste -sd, -)}
 IFS=',' read -r -a gpu_ids <<< "$gpu_list"
@@ -45,7 +52,7 @@ for index in "${!tasks[@]}"; do
 done
 wait_for_batch
 
-python evaluation/results_recheck.py --model_name "$model_name"
+python "$recheck" --model_name "$model_name"
 python evaluation/eval_supergpqa.py --model_path "$model_name" --output_file "$output_dir/supergpqa.json"
 python evaluation/eval_bbeh.py --model_path "$model_name" --output_file "$output_dir/bbeh.json"
 python evaluation/eval_mmlupro.py --model_path "$model_name" --output_file "$output_dir/mmlupro.json"

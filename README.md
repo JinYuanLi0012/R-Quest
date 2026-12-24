@@ -101,12 +101,9 @@ See [training details](docs/TRAINING.md) for more options.
 
 ### 5. Evaluation
 
-We use [R-Zero's evaluation code](https://github.com/Chengsong-Huang/R-Zero/tree/main/evaluation) to evaluate our models.
-
-Set your API key for answer checking, then evaluate a trained Solver checkpoint:
+We follow [R-Zero’s evaluation protocol](https://github.com/Chengsong-Huang/R-Zero/tree/main/evaluation). Since R-Zero uses GPT-4o, an older model with high API costs, we use Qwen3-32B locally across all seven math benchmarks.
 
 ```bash
-export OPENAI_API_KEY=your_api_key
 bash evaluation/evaluate.bash /path/to/solver/actor/huggingface
 ```
 

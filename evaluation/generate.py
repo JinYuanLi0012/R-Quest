@@ -15,6 +15,7 @@ def main(args):
     model = vllm.LLM(
         model=args.model,
         tokenizer=args.model,
+        max_num_batched_tokens=8192,
         gpu_memory_utilization=0.85
     )
     sample_params = vllm.SamplingParams(

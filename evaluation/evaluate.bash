@@ -19,7 +19,7 @@ model_name=$1
 gpu_list=${CUDA_VISIBLE_DEVICES:-$(nvidia-smi --query-gpu=index --format=csv,noheader | paste -sd, -)}
 IFS=',' read -r -a gpu_ids <<< "$gpu_list"
 if [ "${#gpu_ids[@]}" -lt 4 ]; then
-    echo 'R-Zero general reasoning evaluation requires four visible GPUs.' >&2
+    echo 'Evaluation requires four visible GPUs.' >&2
     exit 2
 fi
 export CUDA_VISIBLE_DEVICES="$gpu_list"
@@ -53,7 +53,9 @@ done
 wait_for_batch
 
 python "$recheck" --model_name "$model_name"
-python evaluation/eval_supergpqa.py --model_path "$model_name" --output_file "$output_dir/supergpqa.json"
-python evaluation/eval_bbeh.py --model_path "$model_name" --output_file "$output_dir/bbeh.json"
-python evaluation/eval_mmlupro.py --model_path "$model_name" --output_file "$output_dir/mmlupro.json"
+if [ "${RQUEST_EVAL_GENERAL:-0}" = 1 ]; then
+    python evaluation/eval_supergpqa.py --model_path "$model_name" --output_file "$output_dir/supergpqa.json"
+    python evaluation/eval_bbeh.py --model_path "$model_name" --output_file "$output_dir/bbeh.json"
+    python evaluation/eval_mmlupro.py --model_path "$model_name" --output_file "$output_dir/mmlupro.json"
+fi
 echo "Results saved to $output_dir"

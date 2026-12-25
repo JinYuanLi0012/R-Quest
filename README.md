@@ -2,7 +2,7 @@
 
 > **R-Quest** sustains reasoning-model self-evolution by improving the questions used for training through validity and task-novelty feedback.
 
-[Project Page](https://jinyuanli0012.github.io/R-Quest/) · [Validity-RL Data](https://huggingface.co/datasets/jinyuan222/rzero-validity-rl-terra-v1-clean-v1) · [Paper](https://arxiv.org/abs/2610.04299)
+[Project Page](https://jinyuanli0012.github.io/R-Quest/) · [Validity-RL Data](https://huggingface.co/datasets/jinyuan222/rzero-validity-rl-terra-v1-clean-v1) · [Model Weights](https://huggingface.co/jinyuan222/R-Quest-Qwen3-4B-Round-1-10) · [Paper](https://arxiv.org/abs/2610.04299)
 
 [Jinyuan Li](https://sites.google.com/view/jinyuanli)<sup>1</sup>, [Chengsong Huang](https://chengsong-huang.github.io/)<sup>1</sup>, [Langlin Huang](https://shrango.github.io/)<sup>1</sup>, [Donghong Cai](https://ilikevegetable.github.io/)<sup>1</sup>, [Shiping Gao](https://gaoshiping.github.io/)<sup>2</sup>, [Yuyi Yang](https://yyuyi.github.io/)<sup>1</sup>, [Jiaxin Huang](https://teapot123.github.io/)<sup>1,*</sup>
 

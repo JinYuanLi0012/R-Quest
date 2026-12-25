@@ -32,7 +32,7 @@ def main():
     args = parser.parse_args()
     folder = Path(os.environ["STORAGE_PATH"]) / "evaluation" / args.model_name.replace("/", "_")
     judge = LLM(model=os.getenv("RQUEST_JUDGE_PATH") or JUDGE, tensor_parallel_size=4,
-                dtype="bfloat16", max_model_len=8192)
+                dtype="bfloat16", max_model_len=8192, max_num_batched_tokens=2048)
     tokenizer = judge.get_tokenizer()
     params = SamplingParams(temperature=0.0, max_tokens=32)
     results = []
